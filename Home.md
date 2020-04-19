@@ -5,7 +5,27 @@ This wiki is more oriented to current and potential developers of the Tabletop S
 
 If you are here and are just interested in playing the mod on Tabletop Simulator, please go to the [Era of Tribes Tabletop Simulator Steam Workshop Page](https://steamcommunity.com/sharedfiles/filedetails/?id=1701980551) and click on the "Subscribe" button. Rules for the game may be found in game or downloaded from the [Era of Tribes BoardGameGeek page](https://boardgamegeek.com/boardgame/196354/era-tribes).
 
-For you hardcore fans who are designers and developers out there the rest of this page is for you! While this mod is officially sanctioned and welcomed by Arne Lorenz, creator of Era of Tribes, and most of the artwork assets in the mod come directly from Arne, the mod is 100% fan developed and supported. It can be hard for any one person to find time to make this mod be all that it can be which is why we welcome anyone with the appropriate skills (or even just a desire to learn those skills) to work with us on the mod and make submissions through this GitHub repository!
+For you hardcore fans who are designers and developers out there the rest of this page is for you! While this mod is officially sanctioned and welcomed by Arne Lorenz, creator of Era of Tribes, and most of the artwork assets in the mod come directly from Arne, the mod is 100% fan developed and supported. It really is a labor of love! It can be hard for any one person to find time to make this mod be all that it can be which is why we welcome anyone with the appropriate skills (or even just a desire to learn those skills) to work with us on the mod and make submissions through this GitHub repository!
 
 Thank you all!
 
+
+Submission Guidelines
+----------------------------------
+
+If you are still reading then hopefully that means that you are interested in helping us out on this project! The following guidelines are here to help you submit a pull request that is easy to review, easy to integrate into the main project, and helps to ensure that multiple people may work on the project in parallel.
+
+**Important!** Generally speaking, making a modification in Tabletop Simulator, saving the mod and submitting that file will not be sufficient! Tabletop Simulator tends to move a lot of objects, just a _little_, as a mod is loaded. I call this "the nudge". When you save the file and then compare with the previous version you will see way more changes than what you made. This makes it very difficult to review the changes and makes for a very hard to read git history. It also makes it basically impossible for others to rebase their changes on yours.
+
+* Submissions may be made using the standard [GitHub Pull Request|https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request] process.
+    * Reason: This process is easy to use and one of the major advantages of GitHub!
+* When modifying a Lua script associated with an in game object, update a copy of the Lua script in the `references/` folder.
+    * Reason: Due to the way that Lua scripts are stored in the main JSON object, it is very difficult to diff and review * Ensure that your submission only has the changes that you made to the mod, and does not contain "nudged" items
+    * Reason: As described in the **Important** section above, keeping the change set to a minimum is easier to review and is less likely to cause merge conflicts for other users.
+them. Keeping them in a separate file like this allows the history of the file to be properly tracked.
+* Do not reorder objects in the JSON file. (Tabletop simulator often reorders objects in the file when creating a new save game)
+    * Reason: When objects in the JSON file are reordered, it becomes very difficult to diff the file and review what the actual changes to the mod are!
+* Use a CR/LF at the end of every line
+    * Reason: This mod was originally created in Windows, and for the sake of consistency, should stay in the Windows text file format.
+
+If your submission is rejected at first due to these guidelines, don't get discouraged! We'll help you clean your patch up for everyone's sake! Everyone benefits from your hard work!
