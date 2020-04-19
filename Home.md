@@ -29,3 +29,15 @@ them. Keeping them in a separate file like this allows the history of the file t
     * Reason: This mod was originally created in Windows, and for the sake of consistency, should stay in the Windows text file format.
 
 If your submission is rejected at first due to these guidelines, don't get discouraged! We'll help you clean your patch up for everyone's sake! Everyone benefits from your hard work!
+
+
+Recommended Workflows
+----------------------------------
+
+This workflow is not really specific to the Era of Tribes mod, but I've not actually seen it documented anywhere, and it will help you to produce changes which follow the Submission Guidelines above!
+
+Before getting into the workflows themselves, first a few notes:
+
+* These workflows assume that you are using the [official Tabletop Simulator plugin for the Atom text editor](https://api.tabletopsimulator.com/atom/). There are other plugins available for other text editors that are known to work though, and I'm sure the workflow doesn't change much.
+* With apologies to my Mac and Linux using friends, these workflows are geared to Windows users. Again, I'm sure the workflows won't differ too much on other systems but default file paths are sure to be different.
+* The detailed workflows recommend the use of a graphical diff tool. I (Ben a.k.a. Hazelrah) personally use [Beyond Compare](http://scootersoftware.com/) so that's what you see in the screenshots of the detailed workflow. However, there are other such tools that may be used such as the free and open source [Meld|meldmerge.org/] project.
