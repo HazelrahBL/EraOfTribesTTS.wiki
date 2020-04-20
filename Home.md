@@ -11,7 +11,7 @@ Thank you all!
 
 
 Submission Guidelines
-----------------------------------
+==================================================================
 
 If you are still reading then hopefully that means that you are interested in helping us out on this project! The following guidelines are here to help you submit a pull request that is easy to review, easy to integrate into the main project, and helps to ensure that multiple people may work on the project in parallel.
 
@@ -32,7 +32,7 @@ If your submission is rejected at first due to these guidelines, don't get disco
 
 
 Recommended Workflows
-----------------------------------
+==================================================================
 
 This workflow is not really specific to the Era of Tribes mod, but I've not actually seen it documented anywhere, and it will help you to produce changes which follow the Submission Guidelines above!
 
@@ -42,7 +42,8 @@ Before getting into the workflows themselves, first a few notes:
 * With apologies to my Mac and Linux using friends, these workflows are geared to Windows users. Again, I'm sure the workflows won't differ too much on other systems but default file paths are sure to be different.
 * The detailed workflows recommend the use of a graphical diff tool. I (Ben a.k.a. Hazelrah) personally use [Beyond Compare](http://scootersoftware.com/) so that's what you see in the screenshots of the detailed workflow. However, there are other such tools that may be used such as the free and open source [Meld|meldmerge.org/] project.
 
-### Creating a Save Game as a Work Project
+Creating a Save Game as a Work Project
+------------------------------------------------
 
 This sets up a starting point that is used by the other workflows. When modifying a mod, you have to modify a save game and not the mod directly, so this sets up a save game that can be used as a "scratchpad" of sorts for our edits.
 
@@ -64,7 +65,8 @@ This is the condensed version. See [Create Save Game (Detailed)][1] if you are h
 
 With this last step, you are ready for modifying the TTS mod!
 
-### Edit or Add an In-Game Object
+Edit or Add an In-Game Object
+--------------------------------------
 
 Use this work flow to edit the position, rotation, or properties of an object that is already in the game.
 
