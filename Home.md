@@ -1,4 +1,4 @@
-Welcome to the wiki for the Tabletop Simulator Era of Tribes mod!
+Welcome to the developer's wiki for the Tabletop Simulator Era of Tribes mod!
 ==================================================================
 
 This wiki is more oriented to current and potential developers of the Tabletop Simulator mod that implements the Era of Tribes board game. It documents submission guidelines and the recommended workflow for how to make edits to the mod that follow those guidelines.
@@ -128,3 +128,33 @@ Use this work flow to edit the position, rotation, or properties of an object th
 * Use git's diff tool or use another diff tool to ensure there are no extra modifications.
 * Commit, push and submit a pull request.
 
+
+
+Rebasing Changes Made in the Main Lua Script
+--------------------------------------
+
+If multiple people are making changes to the main Lua script at the same time then, due to the way the lua scripts are stored in the mod JSON file, this will **ALWAYS** create a merge conflict. We recommend [rebasing your changes on the latest master branch](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase) to remove this merge conflict.
+
+Unfortunately, the same problem that causes this to always create a merge conflict also makes rebasing more difficult than it would be in a normal project. Therefore we are providing this guide on rebasing code.
+
+_Note: In general, this procedure will not be necessary when editing the properties of in-game objects, only when editing Lua scripts_
+
+* Before rebasing, make absolutely certain that the `reference/Global.-1.ttslua` script (or any other Lua script or UI XML file) is properly committed to your branch
+* In the git repository, check out your branch (which is now out of date)
+* Start the rebase on the `master` branch
+    * The rebase will immediately fail if both you and the `master` branch has mad modifications to a Lua script
+* Fix up any merge conflicts that may be in the `reference/Global.-1.ttslua` file
+    * This is where the real merge happens
+* Perform a `git checkout EoT_TTS.json` to revert the JSON file to the contents in the `master` branch
+* In TTS, load the updated save game (see "Creating a Save Game as a Work Project")
+    * This will be called the "original save" below
+* Open Atom and run the "Get Lua Scripts" function of the Tabletop Simulator plugin
+* Copy the contents of the `reference/Global.-1.ttslua` file into the `Global.-1.ttslua` file in Atom
+* After making the modifications, run the "Save and Play" function of the Tabletop Simulator plugin
+* Test your changes
+* Once satisfied with the results copy the contents of the original save file back to the `EoT_TTS.json` file in the git repository.
+Lua\Global.-1.ttslua`
+* Use git's diff tool or use another diff tool to ensure there are no extra modifications.
+* Perform a `git rebase --continue` to complete the rebase.
+
+If there are several new commits to the Lua scripts on the `master` branch, then this process will need to be repeated for each commit.
