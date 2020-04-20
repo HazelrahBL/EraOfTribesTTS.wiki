@@ -96,6 +96,35 @@ Use this work flow to edit the position, rotation, or properties of an object th
     * Paste the new object in the list
     * Ensure that the tabbing is appropriate
 * Save the modifications to the original save
-* In TTS, lead the original save file again and test your changes
+* In TTS, load the original save file again and test your changes
 * Once satisfied with the results, copy the contents of the original save file back to the `EoT_TTS.json` file in the git repository.
+* Use git's diff tool or use another diff tool to ensure there are no extra modifications.
 * Commit, push and submit a pull request.
+
+Edit the Main Lua Script
+--------------------------------------
+
+Use this workflow to add Lua code to the main module. As much as possible, Lua code should be stored in the main `Global.-1.ttslua` file rather than on objects as Lua code for objects stored in bag isn't automatically exported as files for Atom to modify.
+
+Modifying the global UI code (`Global.-1.xml`) or Lua code for objects is a very similar process.
+
+
+
+Use this work flow to edit the position, rotation, or properties of an object that is already in the game.
+
+* In TTS, load the updated save game (see "Creating a Save Game as a Work Project")
+    * This will be called the "original save" below
+* Open Atom and run the "Get Lua Scripts" function of the Tabletop Simulator plugin
+* In Atom, modify the Lua code in `Global.-1.xml`
+* After making the modifications, run the "Save and Play" function of the Tabletop Simulator plugin
+    * This will actual modify the original save file, updating the Lua code in it, but otherwise not modifying it.
+    * It will also cause Tabletop Simulator to automatically reload the original save file
+* Test your changes
+* Once satisfied with the results
+    * Copy the contents of the original save file back to the `EoT_TTS.json` file in the git repository.
+    * Locate the `Global.-1.ttslua` temporary file created by Atom
+        * By default this will be in `C:\Users\<UserName>\AppData\Local\Temp\TabletopSimulator\Tabletop Simulator Lua\Global.-1.ttslua`
+    * Copy the Atom `Global.-1.ttslua` file over the `references\Global.-1.ttslua` file in the git repository.
+* Use git's diff tool or use another diff tool to ensure there are no extra modifications.
+* Commit, push and submit a pull request.
+
