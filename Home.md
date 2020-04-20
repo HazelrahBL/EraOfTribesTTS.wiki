@@ -41,3 +41,25 @@ Before getting into the workflows themselves, first a few notes:
 * These workflows assume that you are using the [official Tabletop Simulator plugin for the Atom text editor](https://api.tabletopsimulator.com/atom/). There are other plugins available for other text editors that are known to work though, and I'm sure the workflow doesn't change much.
 * With apologies to my Mac and Linux using friends, these workflows are geared to Windows users. Again, I'm sure the workflows won't differ too much on other systems but default file paths are sure to be different.
 * The detailed workflows recommend the use of a graphical diff tool. I (Ben a.k.a. Hazelrah) personally use [Beyond Compare](http://scootersoftware.com/) so that's what you see in the screenshots of the detailed workflow. However, there are other such tools that may be used such as the free and open source [Meld|meldmerge.org/] project.
+
+### Creating a Save Game as a Work Project
+
+This sets up a starting point that is used by the other workflows. When modifying a mod, you have to modify a save game and not the mod directly, so this sets up a save game that can be used as a "scratchpad" of sorts for our edits.
+
+This is the condensed version. See [Create Save Game (Detailed)][1] if you are having trouble following this section
+
+[1]: https://github.com/HazelrahBL/EraOfTribesTTS/wiki/Create-Save-Game-(Detailed)
+
+* In TTS Create a Single Player Game
+* Load the Era of Tribes mod
+* Create a new Save Game.
+* Note the number of the new save game.
+* Open your favorite file explorer program to locate the save file.
+* Also locate your local clone of this git repository and find the `EoT_TTS.json` file, and pull in the latest `master` branch.
+* Copy the contents of the `EoT_TTS.json` file over the `TS_Save_#.json` file.
+    * This step ensures that if the mod is not at the latest version, your save game will be at the latest version in the git repo.
+* In TTS, load the modified save game
+* Open the Atom text editor (with the TTS plugin already installed)
+* From the Packages menu, select "Tabletop Simulator > Get Lua Scripts"
+
+With this last step, you are ready for modifying the TTS mod!
