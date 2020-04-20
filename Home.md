@@ -63,3 +63,37 @@ This is the condensed version. See [Create Save Game (Detailed)][1] if you are h
 * From the Packages menu, select "Tabletop Simulator > Get Lua Scripts"
 
 With this last step, you are ready for modifying the TTS mod!
+
+### Edit or Add an In-Game Object
+
+Use this work flow to edit the position, rotation, or properties of an object that is already in the game.
+
+* In TTS, load the updated save game (see "Creating a Save Game as a Work Project")
+    * This will be called the "original save" below
+* If editing an existing object
+    * Locate the object that you wish to modify. Most objects are in bags, so you may have to remove the object from the bag.
+    * Make the desired modification to the object.
+* If adding a new object
+    * Add the desired object and set up all of its properties
+* Right click on the object and copy its GUID
+* Make a new save game
+* Open the new save game
+* Locate the modified object by searching for its GUID
+* Copy the JSON of the entire object
+* Open the original save game in a text editor
+* If editing an existing object
+    * Locate that same object by searching for its GUID
+    * Select the JSON of the entire object, and then paste the new object
+    * Revert any unnecessary changes to the position and rotation to avoid needless lines in the diff.
+* If adding a new object
+    * If adding to a bag
+        * Locate the bag the new object should be in by GUID
+        * Scroll down the `"ContainedObjects"` list
+    * If adding to the main table
+        * Locate the top level object list just above the `"DecalPallet"` entry
+    * Paste the new object in the list
+    * Ensure that the tabbing is appropriate
+* Save the modifications to the original save
+* In TTS, lead the original save file again and test your changes
+* Once satisfied with the results, copy the contents of the original save file back to the `EoT_TTS.json` file in the git repository.
+* Commit, push and submit a pull request.
